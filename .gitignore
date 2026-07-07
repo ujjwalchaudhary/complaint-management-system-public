@@ -1,0 +1,53 @@
+# Database
+ang.db
+
+# Sensitive files
+ngrok token.txt
+CLAUDEAPI.txt
+termius_key
+termius_key.pub
+
+# Large binaries
+cloudflared.exe
+ngrok.exe
+files.zip
+
+# Logs and temp files
+*.log
+*_output.txt
+*_error.txt
+CMD LOG.txt
+cmdlog.txt
+reminder_last_run.txt
+reminders_sent.txt
+processed_ids.txt
+skipped_emails.txt
+closure_audit.txt
+reminder_audit.txt
+sent_emails_audit.txt
+sent_emails_audit - Copy.txt
+DRAFTED COMPLAINT EMAIL.txt
+DRAFTED WRONG BANK EMAIL TXT FILE.txt
+untiltiled.txt
+MIMO API.txt
+NGROK LOG.txt
+default_email_log.txt
+
+# Reports and weekly data
+reports/
+weekly_reports/
+
+# Backup folders
+backup_before_dbwire/
+backup_before_dualwrite/
+
+# Node
+node_modules/
+package-lock.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Backup code files
+*(Backup code).py
