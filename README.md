@@ -1,6 +1,6 @@
-# ANG Complaint Management System
+# Multi-Bank Complaint Management System
 
-Automated complaint management system for **ANG India Ltd.** that monitors Outlook inbox, logs complaints to Excel workbooks, dispatches to zonal managers, processes closures, and sends TAT breach reminders.
+Automated complaint management system that monitors Outlook inbox, logs complaints to Excel workbooks, dispatches to zonal managers, processes closures, and sends TAT breach reminders.
 
 ## Features
 
@@ -31,7 +31,7 @@ SBI, ICICI, Bank of Maharashtra, IndusInd, AU Small Finance, DCB, Kotak Mahindra
 
 1. Clone the repository:
    ```
-   git clone https://github.com/ujjwalchaudhary/complaint-management-system.git
+   git clone https://github.com/ujjwalchaudhary/complaint-management-system-public.git
    ```
 
 2. Install dependencies:
@@ -73,10 +73,10 @@ Edit `config.py` to customize:
 
 ## Database
 
-SQLite database `ang.db` stores all complaint data, audit logs, and processed email IDs. Run `schema.sql` to recreate:
+SQLite database stores all complaint data, audit logs, and processed email IDs. Run `schema.sql` to recreate:
 
 ```
-sqlite3 ang.db < schema.sql
+sqlite3 complaints.db < schema.sql
 ```
 
 ## File Structure
@@ -90,10 +90,48 @@ sqlite3 ang.db < schema.sql
 ├── llm_client.py           # LLM-based closure info extraction
 ├── utils.py                # Utility functions
 ├── schema.sql              # SQLite database schema
-├── count_q1.py             # Q1 complaints count script
 ├── dashboard.py            # Complaint dashboard
 ├── web_terminal.py         # Web-based terminal interface
 └── README.md
+```
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                     Outlook Inbox                           │
+└─────────────────────────┬───────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   Email Parser                              │
+│  • Extract bank name, SOL ID, fault details                 │
+│  • Detect closure/quotation emails                          │
+│  • Filter replies and forwards                              │
+└─────────────────────────┬───────────────────────────────────┘
+                          │
+          ┌───────────────┼───────────────┐
+          │               │               │
+          ▼               ▼               ▼
+┌─────────────┐  ┌─────────────┐  ┌─────────────┐
+│   New       │  │  Closure    │  │  Duplicate  │
+│  Complaint  │  │   Email     │  │   Email     │
+└──────┬──────┘  └──────┬──────┘  └──────┬──────┘
+       │                │                │
+       ▼                ▼                ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    Excel Workbook                           │
+│  • Log new complaint                                        │
+│  • Mark as closed                                           │
+│  • Send reminder for existing                               │
+└─────────────────────────┬───────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│              Dispatch Email to Manager                       │
+│  • Route based on manager assignment                        │
+│  • Add bank-specific CC recipients                          │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ## Logs
@@ -108,4 +146,4 @@ sqlite3 ang.db < schema.sql
 
 ## License
 
-Internal use — ANG India Ltd.
+MIT License - feel free to use and modify for your projects.

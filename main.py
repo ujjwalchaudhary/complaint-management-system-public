@@ -349,13 +349,13 @@ class ANGComplaintSystem:
             <td>{d['address']}</td><td>{d['manager']}</td>
             <td>{fmt(d['received_date'])}</td><td>{d['fault']}</td>
             <td>{fmt_f(d['tentative'])}</td></tr></table><br>
-            <p>Thanks & Regards<br><b>Ujjwal Chaudhary</b><br>6395900373</p>
+            <p>Thanks & Regards<br><b>[Your Name]</b><br>[Your Phone]</p>
             </div>""" + header + mail_item.HTMLBody
 
             # Capture recipients before Send() invalidates COM reference
             final_to = reply.To
             final_cc = reply.CC
-            is_default = "complaints@angindia.in" in str(final_to).lower()
+            is_default = "complaints@company.com" in str(final_to).lower()
 
             try:
                 reply.Send()
@@ -449,7 +449,7 @@ class ANGComplaintSystem:
             <td>{existing['address']}</td><td>{existing['manager']}</td>
             <td>{fmt(existing['received_date'])}</td><td>{existing['fault']}</td>
             <td>{fmt_f(existing['tentative'])}</td></tr></table><br>
-            <p>Thanks & Regards<br><b>Ujjwal Chaudhary</b><br>6395900373</p>
+            <p>Thanks & Regards<br><b>[Your Name]</b><br>[Your Phone]</p>
             </div>""" + header + mail_item.HTMLBody
 
             final_to = reply.To

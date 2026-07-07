@@ -204,7 +204,7 @@ function downloadCSV(mgrId) {
 
 html += f"""
 <div class="footer">
-ANG Complaint System | {datetime.now().strftime('%d-%b-%Y %H:%M')} | ujjwal@angindia.in
+Complaint System | {datetime.now().strftime('%d-%b-%Y %H:%M')} | your.email@company.com
 </div>
 </body></html>
 """

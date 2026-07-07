@@ -19,14 +19,12 @@ DEFAULT_EMAIL_LOG    = "default_email_log.txt"
 BACKLOG_HOURS        = 48
 CLEANUP_DAYS         = 30
 MAX_RETRIES          = 5
-MY_EMAIL             = "ujjwal@angindia.in"
+MY_EMAIL             = "your.email@company.com"  # Replace with your email
 
 # ── CRITICAL SENDERS — emails from these senders are NEVER processed as complaints ─
 CRITICAL_SENDERS = [
-    "admin@angindia.in",
-    "pulkit.punj@angindia.in",
-    "kpsingh@angindia.in",
-    "gopal@angindia.in",
+    "admin@company.com",
+    "senior.manager@company.com",
 ]
 
 # ── COLUMN MAPPING (1-based, matches Excel columns) ───────────────────────────
@@ -87,9 +85,9 @@ Without these details, we are unable to log and dispatch the complaint to the co
 Please reply with the complete details at the earliest so we can take immediate action.
 
 Thanks & Regards
-Ujjwal Chaudhary
-ANG India Ltd
-6395900373"""
+[Your Name]
+[Your Company]
+[Your Phone]"""
 
 # ── ALL BANK PREFIXES ─────────────────────────────────────────────────────────
 ALL_BANK_PREFIXES = [
@@ -220,34 +218,20 @@ DISPATCH_SHEET_MAP = {
 }
 
 # ── ROUTING MAP ───────────────────────────────────────────────────────────────
+# Replace with your actual manager emails and routing rules
 ROUTING_MAP = {
-    "PADAM":            (["padam@angindia.in"],              ["sanjeev.baliyan@ang-india.in"]),
-    "SHAHNWAZ SAIFI":   (["shahnwaz.saifi@angindia.in"],     ["ram.saini@ang-india.in"]),
-    "BANTI JARYAL":      (["banti.kumar@ang-india.in"],       ["sandeep.kumar@ang-india.in"]),
-    "AJAY KUMAR VERMA": (["ajay.verma@ang-india.in"],        ["kolkata@angindia.in"]),
-    "DHANVEER SINGH":   (["dhanveer.singh@ang-india.in"],    ["kolkata@angindia.in"]),
-    "AKHILESH TIWARI":  (["kerala@ang-india.in"],            ["sandeep.kumar@ang-india.in"]),
-    "ASHISH MALIK":     (["ashish.malik@ang-india.in"],      ["ram.saini@ang-india.in"]),
-    "GAURAV CHAUDHARY": (["gaurav@ang-india.in"],            ["avnish.dwivedi@ang-india.in"]),
-    "HARDEEPAN KUMAR":  (["hardeepan.kumar@ang-india.in"],   ["kaushal@ang-india.in"]),
-    "JAINIK PANCHAL":   (["jainik.Panchal@ang-india.in"],   ["mumbai@angindia.in"]),
-    "MOHD SHOQEEN":     (["south@angindia.in"],              ["sandeep.kumar@ang-india.in"]),
-    "RAGHAV JHA":       (["raghav.jha@angindia.in"],         ["kaushal@ang-india.in"]),
-    "RAJKUMAR SHARMA":  (["rajkumar@ang-india.in"],          ["avnish.dwivedi@ang-india.in"]),
-    "SANDEEP SINGH":    (["singh.sandeep@ang-india.in"],     ["kolkata@angindia.in"]),
-    "SATYADEV ARYA":    (["satyadev@ang-india.in"],          ["ram.saini@ang-india.in"]),
-    "SHAILESH SINGH":   (["shailesh@angindia.in"],           ["ram.saini@ang-india.in", "ram.kishor@ang-india.in"]),
-    "SONU KUMAR":       (["tamilnadu@ang-india.in"],         ["sandeep.kumar@ang-india.in"]),
-    "SUNIL KASHYAP":    (["sunil.kashyap@ang-india.in"],     ["murtza.khan@ang-india.in", "shahrukh.angindia@gmail.com"]),
-    "SUSHIL KUMAR":     (["sushil.kumar@ang-india.in"],      ["kolkata@angindia.in"]),
-    "SWARUP SUR":       (["swarup.sur@ang-india.in"],         ["kolkata@angindia.in"]),
-    "DEFAULT":          (["UJJWAL@ANGINDIA.IND"],         ["UJJWAL@ANGINDIA.IND"])
+    "MANAGER_NORTH":    (["manager.north@company.com"],   ["supervisor.north@company.com"]),
+    "MANAGER_SOUTH":    (["manager.south@company.com"],   ["supervisor.south@company.com"]),
+    "MANAGER_EAST":     (["manager.east@company.com"],    ["supervisor.east@company.com"]),
+    "MANAGER_WEST":     (["manager.west@company.com"],    ["supervisor.west@company.com"]),
+    "DEFAULT":          (["your.email@company.com"],      ["your.email@company.com"])
 }
 
+# Bank-specific CC recipients (optional)
 BANK_CC_MAP = {
-    "STATE BANK OF INDIA":        ["vijay.singhal@ang-india.in"],
-    "AU SMALL FINANCE BANK LTD":  ["ausfb.coordination@ang-india.in"],
-    "BANK OF MAHARASHTRA":        ["coordinator11@ang-india.in"],
+    "STATE BANK OF INDIA":        ["bank.cc@partner.com"],
+    "AU SMALL FINANCE BANK LTD":  ["bank.cc@partner.com"],
+    "BANK OF MAHARASHTRA":        ["bank.cc@partner.com"],
 }
 
 # ── KEYWORD LISTS ─────────────────────────────────────────────────────────────
@@ -286,6 +270,7 @@ CLOSURE_KEYWORDS = [
 ]
 
 # ── BANK HOLIDAYS 2026 ────────────────────────────────────────────────────────
+# Add your region's bank holidays here
 BANK_HOLIDAYS_2026 = {
     date(2026,1,26), date(2026,2,19), date(2026,3,17), date(2026,3,18),
     date(2026,3,30), date(2026,4,2),  date(2026,4,3),  date(2026,4,6),
